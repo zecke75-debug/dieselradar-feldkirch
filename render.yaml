@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: dieselradar-feldkirch
+    runtime: python
+    plan: free
+    buildCommand: "echo 'Python standard library: no dependencies'"
+    startCommand: "python server.py"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
